@@ -1,0 +1,11 @@
+﻿const express = require('express');
+const { protectCompanyUserLogin } = require('../controller/authController');
+const { getWebsiteSettings, updateWebsiteSettings, uploadLogo, uploadHeroImage, uploadAboutImage, getPublicWebsiteSettings } = require('../controller/websiteSettingsController');
+const { upload } = require('../utils/multer');
+const router = express.Router();
+router.route('/public/:id').get(getPublicWebsiteSettings);
+router.route('/').get(protectCompanyUserLogin, getWebsiteSettings).patch(protectCompanyUserLogin, updateWebsiteSettings);
+router.route('/logo').patch(protectCompanyUserLogin, upload.single('logo'), uploadLogo);
+router.route('/hero-image').patch(protectCompanyUserLogin, upload.single('hero_image'), uploadHeroImage);
+router.route('/about-image').patch(protectCompanyUserLogin, upload.single('about_image'), uploadAboutImage);
+module.exports = router;
