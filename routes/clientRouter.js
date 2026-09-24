@@ -15,6 +15,8 @@ router
   .post(protectCompanyUserLogin, createClient)
   .get(protectCompanyUserLogin, getAllClients);
 
+router.route("/public/:company_id").post(createClient).get(getAllClients);
+
 router.route("/options").get(protectCompanyUserLogin, getClientOptions);
 
 router

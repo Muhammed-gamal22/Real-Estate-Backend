@@ -29,7 +29,7 @@ exports.createUser = catchAsync(async (req, res, next) => {
 });
 
 exports.getAllUsers = catchAsync(async (req, res, next) => {
-  const company_id = req.companyUser.company_id;
+  const company_id = req?.companyUser?.company_id || req?.params?.company_id;
   const queryObj = { company_id };
 
   if (req.query.search) {

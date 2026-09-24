@@ -16,7 +16,6 @@ router
   .post(protectCompanyUserLogin, createUser)
   .get(protectCompanyUserLogin, getAllUsers);
 
-
 router
   .route("/roles")
   .get(protectCompanyUserLogin, getUserRoles);
@@ -24,7 +23,7 @@ router
 router
   .route("/status")
   .get(protectCompanyUserLogin, getUserStatus);
-
+router.route("/public/:company_id").get(getAllUsers)
 router
   .route("/:id")
   .get(protectCompanyUserLogin, getUserById)

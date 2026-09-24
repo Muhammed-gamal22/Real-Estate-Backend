@@ -13,7 +13,10 @@ exports.getPublicWebsiteSettings = catchAsync(async (req, res, next) => {
     if (!company) {
         return res.status(404).json({ status: 'fail', message: 'Company not found' });
     }
-    res.status(200).json({ status: 'success', websiteSettings: company.websiteSettings || {}, name: company.name });
+    res.status(200).json({
+        status: 'success', websiteSettings: company.websiteSettings || {},
+        name: company.name, location: company.location
+    });
 })
 
 exports.updateWebsiteSettings = catchAsync(async (req, res, next) => {

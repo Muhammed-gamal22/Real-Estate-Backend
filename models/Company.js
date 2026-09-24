@@ -89,6 +89,10 @@ const WebsiteSettingsSchema = new mongoose.Schema(
                 type: Number,
                 default: 0,
             },
+            year_of_establishment: {
+                type: Number,
+                default: 2015,
+            }
         },
 
         hero: {
@@ -144,6 +148,18 @@ const CompanySchema = new mongoose.Schema({
             "Invalid email address"
         ]
     },
+    location: {
+        lat: {
+            type: Number,
+            required:
+                [true, "Latitude is required"]
+        },
+        lng: {
+            type: Number,
+            required:
+                [true, "Longitude is required"]
+        },
+    },
     phone: {
         type: String,
         required: [true, "Phone is required"],
@@ -153,7 +169,6 @@ const CompanySchema = new mongoose.Schema({
         ]
     },
     address: { type: String, required: true },
-
     logo: { type: String, select: false },
     package: { type: String, required: true },
     commercial_register: { type: Number, required: [true, "Commercial register is required"] },
@@ -161,6 +176,7 @@ const CompanySchema = new mongoose.Schema({
     renewal_date: { type: Date, required: true },
     akar_number: { type: String, required: true },
     client_number: { type: String, required: true },
+
     created_at: { type: Date, default: Date.now },
     websiteSettings: { type: WebsiteSettingsSchema, default: () => ({}) }
 }, {

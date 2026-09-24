@@ -5,7 +5,7 @@ const AppError = require("../utils/appError");
 
 exports.createClient = catchAsync(async (req, res, next) => {
   const client = await Client.create({
-    company_id: req.companyUser.company_id,
+    company_id: req?.companyUser?.company_id || req?.params?.company_id,
     ...req.body,
   });
 
@@ -16,7 +16,7 @@ exports.createClient = catchAsync(async (req, res, next) => {
 });
 
 exports.getAllClients = catchAsync(async (req, res, next) => {
-  const rawCompanyId = req.companyUser.company_id;
+  const rawCompanyId = req?.companyUser?.company_id || req?.params?.company_id;
   const companyObjectId = mongoose.Types.ObjectId.isValid(rawCompanyId)
     ? new mongoose.Types.ObjectId(rawCompanyId)
     : rawCompanyId;
