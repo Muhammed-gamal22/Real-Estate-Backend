@@ -3,7 +3,6 @@ const catchAsync = require('../utils/catchAsync');
 const uploadToCloudinary = require('../utils/uploadToCloudinary');
 const cloudinary = require('../utils/cloudinary');
 const sharp = require('sharp');
-
 exports.getWebsiteSettings = catchAsync(async (req, res, next) => {
     const company = await Company.findById(req.companyUser.company_id);
     res.status(200).json({ status: 'success', websiteSettings: company.websiteSettings || {} });

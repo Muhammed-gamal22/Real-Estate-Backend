@@ -18,7 +18,6 @@ const connectDB = async () => {
     cached.promise = mongoose
       .connect(process.env.DATABASE)
       .then((mongoose) => {
-        console.log("MongoDB connected");
         return mongoose;
       })
       .catch((err) => {
