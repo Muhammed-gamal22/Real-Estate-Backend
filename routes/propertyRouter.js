@@ -9,6 +9,7 @@ router.route("/images").patch(protectCompanyUserLogin, deletePropertyImage)
 router.route("/company/:id").get(getAllProperties)
 router.route("/").get(protectCompanyUserLogin, getAllProperties).post(protectCompanyUserLogin, uploadMulter, resizeAllImages, createProperty)
 router.route("/company-properties/:id").get(getAllProperties)
+router.route("/all").get(getPropertiesCount)
 router.route("/public/:id").get(getPropertyById)
 router.route("/:id").get(protectCompanyUserLogin, getPropertyById).delete(protectCompanyUserLogin, deleteProperty).patch(protectCompanyUserLogin, uploadMulter, resizeAllImages, updateProperty)
 

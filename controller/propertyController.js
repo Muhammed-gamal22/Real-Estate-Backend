@@ -55,10 +55,6 @@ exports.getPropertyStatus = catchAsync(async (req, res) => {
     })
 })
 
-
-
-
-
 exports.getAllProperties = catchAsync(async (req, res) => {
     const queryObj = { ...req.query, company_id: req.params.id || req.companyUser?.company_id };
     const excludFields = ["page", "limit"]
@@ -132,6 +128,14 @@ exports.getPropertyTypes = catchAsync(async (req, res) => {
     res.status(200).json({
         status: "success",
         propertyTypes
+    })
+})
+
+exports.getPropertiesCount = catchAsync(async (req, res) => {
+    const propertiesCount = await Property.countDocuments();
+    res.status(200).json({
+        status: "success",
+        propertiesCount: propertiesCount
     })
 })
 
