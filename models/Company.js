@@ -62,13 +62,13 @@ const WebsiteSettingsSchema = new mongoose.Schema(
             title: {
                 type: String,
                 trim: true,
-                default: "",
+                default: "كل ما تحتاجه عقارياً فى مكان واحد",
             },
 
             description: {
                 type: String,
                 trim: true,
-                default: "",
+                default: "من البيع والإيجار وإدارة الأملاك، إلى الاستشارة الاستثمارية والتطوير والتمويل — فريقنا بيتابع معك كل خطوة.",
             },
 
             items: {
