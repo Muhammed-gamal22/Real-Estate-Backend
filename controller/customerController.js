@@ -48,3 +48,19 @@ exports.customerLogin = catchAsync(async (req, res, next) => {
         token
     });
 })
+exports.protectCustomerLogin = catchAsync(async (req, res, next) => {
+    let token;
+    if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+        token = req.headers.authorization.split(" ")[1];
+    }
+    if (!token) {
+        return next(new Error("يجب عليك تسجيل الدخول أولاً"));
+    }
+    const decoded = jwt.verify(token, process.env.JWT_SECRET_CUSTOMER);
+    const customer = await Customer.findById(decoded.id);
+    if (!customer) {
+        return next(new Error("المستخدم غير موجود"));
+    }
+    req.customer = customer;
+    next();
+})

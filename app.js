@@ -11,6 +11,7 @@ const dashboardRouter = require("./routes/dashboardRouter.js")
 const profileRouter = require("./routes/profileRouter.js")
 const websiteSettingsRouter = require("./routes/websiteSettingsRouter.js")
 const customerRouter = require("./routes/customerRouter.js")
+const checkoutRouter = require("./routes/checkoutRouter.js")
 const app = express();
 const cors = require("cors")
 app.use(express.json());
@@ -25,6 +26,7 @@ app.use("/profile", profileRouter);
 app.use("/dashboard", dashboardRouter);
 app.use("/website-settings", websiteSettingsRouter);
 app.use("/customers", customerRouter);
+app.use("/bookings", checkoutRouter)
 app.use((req, res, next) => {
     next(new AppError(`can't find ${req.originalUrl} on this server`, 404));
 })
