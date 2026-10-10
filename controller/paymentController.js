@@ -1,31 +1,56 @@
 const stripe = require("../utils/stripe.js");
 const catchAsync = require("../utils/catchAsync.js");
 const Reservation = require("../models/Reservation.js");
-exports.stripeWebhook = catchAsync(async (req, res, next) => {
 
-    const signature = req.headers["stripe-signature"];
+exports.stripeWebhook = async (req, res) => {
     let event;
+
     try {
-        event = stripe.webhooks.constructEvent(req.body, signature, process.env.STRIPE_WEBHOOK_SECRET);
+        event = stripe.webhooks.constructEvent(
+            req.body,
+            req.headers["stripe-signature"],
+            process.env.STRIPE_WEBHOOK_SECRET
+        );
     } catch (error) {
         return res.status(400).send(`Webhook error: ${error.message}`);
     }
-    if (event.type === "checkout.session.completed") {
-        const session = event.data.object;
-        const customerId = session.client_reference_id;
-        const reservation = await Reservation.findOneAndUpdate(
-            { stripeSessionId: session.id },
-            {
-                stripePaymentIntentId: session.payment_intent,
-                paymentStatus: "paid",
-                reservationStatus: "confirmed",
-                completedAt: new Date(),
-            },
-            { new: true }
-        );
-        if (!reservation) {
-            return res.status(404).send("Reservation not found");
+
+    try {
+        if (event.type === "checkout.session.completed") {
+            const session = event.data.object;
+
+            if (session.payment_status !== "paid") {
+                return res.status(200).json({ received: true });
+            }
+
+            const reservation = await Reservation.findOneAndUpdate(
+                { stripeSessionId: session.id },
+                {
+                    $set: {
+                        stripePaymentIntentId: session.payment_intent,
+                        paymentStatus: "paid",
+                        reservationStatus: "confirmed",
+                        completedAt: new Date(),
+                    },
+                },
+                { new: true }
+            );
+
+            if (!reservation) {
+                console.error("Reservation not found:", session.id);
+                return res.status(500).json({
+                    message: "Reservation not found",
+                });
+            }
         }
-        res.status(200).send();
+
+        return res.status(200).json({ received: true });
+    } catch (error) {
+        console.error("Stripe webhook processing error:", error);
+
+        return res.status(500).json({
+            message: "Webhook processing failed",
+        });
     }
-})
+};
+
