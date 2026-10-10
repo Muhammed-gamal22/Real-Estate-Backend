@@ -13,7 +13,7 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         customer: req.customer._id,
         property: property._id,
         depositAmount: property.property_price,
-        company: req.customer.company_id,
+        company_id: req.customer.company_id,
         status: "pending",
     });
     const session = await stripe.checkout.sessions.create({
