@@ -12,7 +12,7 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
     const existingReservation = await Reservation.findOne({
         property: req.params.propertyId,
         customer: req.customer._id,
-        status: { $in: ["pending", "completed"] },
+        reservationStatus: { $in: ["pending", "confirmed"] },
     });
     if (existingReservation) {
         return next(new AppError("You already have a reservation for this property", 400));
@@ -23,7 +23,8 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         property: property,
         depositAmount: property.property_price,
         company_id: req.customer.company_id,
-        status: "pending",
+        reservationStatus: "pending",
+        paymentStatus: "pending",
     });
     const session = await stripe.checkout.sessions.create({
         line_items: [

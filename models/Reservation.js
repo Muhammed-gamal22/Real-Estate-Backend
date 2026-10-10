@@ -59,9 +59,8 @@ const ReservationSchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
-ReservationSchema.pre(/^find/, function (next) {
+ReservationSchema.pre(/^find/, function () {
     this.populate("property").populate("customer");
-    next();
 })
 
 const Reservation = mongoose.model("Reservation", ReservationSchema)
