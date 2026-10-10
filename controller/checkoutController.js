@@ -10,7 +10,6 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
     }
 
     const reservation = await Reservation.create({
-        property: property._id,
         customer: req.customer._id,
         property: property._id,
         depositAmount: property.property_price,
@@ -42,7 +41,7 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         customer_email: req.customer.email,
         client_reference_id: req.customer._id.toString(),
         mode: "payment",
-        success_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/reservations?property=${req.params.propertyId}&user=${req.customer._id}&price=${property.property_price}`,
+        success_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/reservations`,
         cancel_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/properties/${req.params.propertyId}`,
     });
     reservation.stripeSessionId = session.id;
