@@ -12,7 +12,7 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
     const existingReservation = await Reservation.findOne({
         property: req.params.propertyId,
         customer: req.customer._id,
-        reservationStatus: { $in: ["pending", "confirmed"] },
+        reservationStatus: { $in: ["confirmed"] },
     });
     if (existingReservation) {
         return next(new AppError("You already have a reservation for this property", 400));
