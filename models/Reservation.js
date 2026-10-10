@@ -52,6 +52,10 @@ const ReservationSchema = new mongoose.Schema(
             enum: ["pending", "confirmed", "cancelled"],
             default: "pending",
         },
+        completedAt: {
+            type: Date,
+            default: null,
+        }
     },
     { timestamps: true }
 );

@@ -9,6 +9,15 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         return next(new AppError("Property not found", 404));
     }
 
+    const existingReservation = await Reservation.findOne({
+        property: req.params.propertyId,
+        customer: req.customer._id,
+        status: { $in: ["pending", "completed"] },
+    });
+    if (existingReservation) {
+        return next(new AppError("You already have a reservation for this property", 400));
+    }
+
     const reservation = await Reservation.create({
         customer: req.customer,
         property: property,
@@ -41,7 +50,7 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         customer_email: req.customer.email,
         client_reference_id: req.customer._id.toString(),
         mode: "payment",
-        success_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/reservations`,
+        success_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/bookings`,
         cancel_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/properties/${req.params.propertyId}`,
     });
     reservation.stripeSessionId = session.id;

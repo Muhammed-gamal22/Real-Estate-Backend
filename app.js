@@ -12,8 +12,10 @@ const profileRouter = require("./routes/profileRouter.js")
 const websiteSettingsRouter = require("./routes/websiteSettingsRouter.js")
 const customerRouter = require("./routes/customerRouter.js")
 const checkoutRouter = require("./routes/checkoutRouter.js")
+const paymentRoutes = require("./routes/paymentRoutes.js")
 const app = express();
 const cors = require("cors")
+app.use("/api/payments", paymentRoutes);
 app.use(express.json());
 app.use(cors({
     origin: [
