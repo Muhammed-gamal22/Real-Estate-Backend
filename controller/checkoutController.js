@@ -2,10 +2,20 @@ const stripe = require("../utils/stripe.js");
 const Property = require("../models/Property/Property.js");
 const catchAsync = require("../utils/catchAsync.js");
 const AppError = require("../utils/appError.js");
-
-exports.getCheckoutSession = catchAsync(async (req, res, next) => {
+const Reservation = require("../models/Reservation.js");
+exports.createCheckoutSession = catchAsync(async (req, res, next) => {
     const property = await Property.findById(req.params.propertyId)
-    console.log(req.customer);
+    if (!property) {
+        return next(new AppError("Property not found", 404));
+    }
+
+    const reservation = await Reservation.create({
+        property: property._id,
+        user: req.customer._id,
+        company: req.customer.company_id,
+        price: property.deposit_amount,
+        status: "pending",
+    });
     const session = await stripe.checkout.sessions.create({
         line_items: [
             {
@@ -34,14 +44,10 @@ exports.getCheckoutSession = catchAsync(async (req, res, next) => {
         success_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/reservations?property=${req.params.propertyId}&user=${req.customer._id}&price=${property.property_price}`,
         cancel_url: `${process.env.REDIRECT_PAYMENT_URL}/${req.customer.company_id}/app/properties/${req.params.propertyId}`,
     });
+    reservation.stripeSessionId = session.id;
+    await reservation.save();
     res.status(200).json({
         status: "success",
         session: session
     })
-})
-exports.createBookingCheckout = catchAsync(async (req, res, next) => {
-    const { property, user, price } = req.query;
-    if (!property || !user || !price) return next()
-    await Reservation.create({ property, user, price })
-    res.redirect(req.originalUrl.split("?")[0]);
 })
