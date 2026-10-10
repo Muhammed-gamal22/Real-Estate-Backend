@@ -2,11 +2,6 @@ const mongoose = require("mongoose");
 
 const ReservationSchema = new mongoose.Schema(
     {
-        unit: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Unit",
-            required: true,
-        },
 
         property: {
             type: mongoose.Schema.Types.ObjectId,
