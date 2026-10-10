@@ -10,8 +10,8 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
     }
 
     const reservation = await Reservation.create({
-        customer: req.customer._id,
-        property: property._id,
+        customer: req.customer,
+        property: property,
         depositAmount: property.property_price,
         company_id: req.customer.company_id,
         status: "pending",
