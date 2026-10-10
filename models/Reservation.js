@@ -9,7 +9,7 @@ const ReservationSchema = new mongoose.Schema(
             required: true,
         },
 
-        company: {
+        company_id: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Company",
             required: true,
@@ -55,6 +55,10 @@ const ReservationSchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
+ReservationSchema.pre(/^find/, function (next) {
+    this.populate("property").populate("customer");
+    next();
+})
 
 const Reservation = mongoose.model("Reservation", ReservationSchema)
 module.exports = Reservation
