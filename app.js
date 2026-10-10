@@ -15,7 +15,14 @@ const checkoutRouter = require("./routes/checkoutRouter.js")
 const app = express();
 const cors = require("cors")
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+    origin: [
+        "http://localhost:3000",
+        "https://real-estate-sass-cyan.vercel.app",
+        "https://real-estate-landing-ebon.vercel.app"
+    ],
+    credentials: true,
+}));
 app.use("/projects", projectRouter);
 app.use("/auth", authRouter);
 app.use("/units", unitRouter);
