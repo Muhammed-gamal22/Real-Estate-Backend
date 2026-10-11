@@ -36,6 +36,7 @@ exports.stripeWebhook = async (req, res) => {
                 { new: true }
             );
 
+
             if (!reservation) {
                 console.error("Reservation not found:", session.id);
                 return res.status(500).json({

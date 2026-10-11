@@ -135,3 +135,13 @@ exports.getReservations = catchAsync(async (req, res, next) => {
         reservations: reservations
     })
 })
+exports.getReservation = catchAsync(async (req, res, next) => {
+    const reservation = await Reservation.findById(req.params.id)
+    if (!reservation) {
+        return next(new AppError("Reservation not found", 404));
+    }
+    res.status(200).json({
+        status: "success",
+        reservation: reservation
+    })
+})
