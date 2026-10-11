@@ -14,6 +14,18 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         customer: req.customer._id,
         reservationStatus: { $in: ["confirmed"] },
     });
+
+    const pindingReservation = await Reservation.findOne({
+        property: req.params.propertyId,
+        customer: req.customer._id,
+        reservationStatus: { $in: ["pending"] },
+    });
+    if (pindingReservation) {
+        return res.status(200).json({
+            message: "تم حجز هذه الوحدة من قبلك بالفعل",
+        });
+    }
+
     if (existingReservation) {
         return next(new AppError("تم حجز هذه الوحدة من قبلك بالفعل", 400));
     }
