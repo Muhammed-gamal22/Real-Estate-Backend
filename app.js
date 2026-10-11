@@ -20,6 +20,7 @@ app.use(express.json());
 app.use(cors({
     origin: [
         "http://localhost:3000",
+        "https://real-estate-backend-gilt.vercel.app",
         "https://real-estate-sass-cyan.vercel.app",
         "https://real-estate-landing-ebon.vercel.app"
     ],
