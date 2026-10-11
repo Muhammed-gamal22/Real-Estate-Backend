@@ -15,13 +15,16 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         reservationStatus: { $in: ["confirmed"] },
     });
     if (existingReservation) {
-        return next(new AppError("You already have a reservation for this property", 400));
+        return next(new AppError("تم حجز هذه الوحدة من قبلك بالفعل", 400));
     }
 
     const reservation = await Reservation.create({
         customer: req.customer,
         property: property,
-        depositAmount: property.property_price,
+        depositAmount: Math.min(
+            Math.max(property.property_price * 0.01, 5000),
+            50000
+        ),
         company_id: req.customer.company_id,
         reservationStatus: "pending",
         paymentStatus: "pending",
