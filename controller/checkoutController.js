@@ -42,8 +42,9 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
                             .map(photo => photo.url) || [],
                     },
 
-                    unit_amount: Math.round(
-                        property.property_price * 100
+                    unit_amount: Math.min(
+                        Math.max(property.property_price * 0.01, 5000),
+                        50000
                     ),
                 },
 
