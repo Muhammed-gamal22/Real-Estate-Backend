@@ -41,9 +41,9 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
                     product_data: {
                         name: property.property_name,
                         description: `
-          Property price: ${property.property_price} EGP.
-          Deposit required: ${depositAmount} EGP.
-        `,
+                                Property price: ${property.property_price} EGP.
+                                Deposit required: ${depositAmount} EGP.
+                                `,
                         images:
                             property.property_photos
                                 ?.slice(0, 1)
@@ -66,5 +66,13 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
     res.status(200).json({
         status: "success",
         session: session
+    })
+})
+exports.getReservations = catchAsync(async (req, res, next) => {
+    const reservations = await Reservation.find({ customer: req.customer._id }).
+        populate("property").populate("customer")
+    res.status(200).json({
+        status: "success",
+        reservations: reservations
     })
 })
