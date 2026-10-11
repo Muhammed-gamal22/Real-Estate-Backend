@@ -29,6 +29,10 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
         reservationStatus: "pending",
         paymentStatus: "pending",
     });
+    const depositAmount = Math.min(
+        Math.max(property.property_price * 0.01, 5000),
+        50000
+    );
     const session = await stripe.checkout.sessions.create({
         line_items: [
             {
@@ -36,18 +40,17 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
                     currency: "egp",
                     product_data: {
                         name: property.property_name,
-                        description: property.property_description,
-                        images: property.property_photos
-                            ?.slice(0, 1)
-                            .map(photo => photo.url) || [],
+                        description: `
+          Property price: ${property.property_price} EGP.
+          Deposit required: ${depositAmount} EGP.
+        `,
+                        images:
+                            property.property_photos
+                                ?.slice(0, 1)
+                                .map((photo) => photo.url) || [],
                     },
-
-                    unit_amount: Math.min(
-                        Math.max(property.property_price * 0.01, 5000),
-                        50000
-                    ),
+                    unit_amount: Math.round(depositAmount * 100),
                 },
-
                 quantity: 1,
             },
         ],
