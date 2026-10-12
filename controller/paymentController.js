@@ -1,7 +1,7 @@
 const stripe = require("../utils/stripe.js");
 const catchAsync = require("../utils/catchAsync.js");
 const Reservation = require("../models/Reservation.js");
-
+const Property = require("../models/Property/Property.js");
 exports.stripeWebhook = async (req, res) => {
     let event;
 
@@ -21,6 +21,31 @@ exports.stripeWebhook = async (req, res) => {
 
             if (session.payment_status !== "paid") {
                 return res.status(200).json({ received: true });
+            }
+
+            const propertyId = reservation.property?._id || reservation.property;
+            const property = await Property.findOneAndUpdate(
+                {
+                    _id: propertyId,
+                    property_status: "متاح",
+                },
+                {
+                    $set: {
+                        property_status: "محجوز",
+                    },
+                },
+                { new: true }
+            );
+
+            if (!property) {
+                console.error(
+                    "Property unavailable after successful payment:",
+                    propertyId
+                );
+
+                return res.status(500).json({
+                    message: "Property unavailable; payment needs reconciliation",
+                });
             }
 
             const reservation = await Reservation.findOneAndUpdate(
