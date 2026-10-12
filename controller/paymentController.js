@@ -1,11 +1,6 @@
-const stripe = require("../utils/stripe.js");
-const catchAsync = require("../utils/catchAsync.js");
 const Reservation = require("../models/Reservation.js");
 const Property = require("../models/Property/Property.js");
 const stripe = require("../utils/stripe.js");
-const Reservation = require("../models/Reservation.js");
-const Property = require("../models/Property/Property.js");
-
 exports.stripeWebhook = async (req, res) => {
     let event;
 
