@@ -145,3 +145,25 @@ exports.getReservation = catchAsync(async (req, res, next) => {
         reservation: reservation
     })
 })
+exports.cancelReservation = catchAsync(async (req, res, next) => {
+    const reservation = await Reservation.findOneAndUpdate(
+        { _id: req.params.reservationId },
+        { reservationStatus: "cancelled" },
+        { new: true })
+
+    if (!reservation) {
+        return next(new AppError("Reservation not found", 404));
+    }
+    const property = await Property.findOneAndUpdate(
+        { _id: reservation.property._id },
+        { $set: { property_status: "متاح" } },
+        { new: true })
+
+    if (!property) {
+        return next(new AppError("Property not found", 404));
+    }
+    res.status(200).json({
+        status: "success",
+        reservation: reservation,
+    })
+})
