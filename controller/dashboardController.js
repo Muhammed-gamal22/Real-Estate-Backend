@@ -5,10 +5,10 @@ const Unit = require("../models/Unit/Unit");
 const Project = require("../models/Project/Project");
 const mongoose = require("mongoose");
 exports.getDashboardCardStatistics = catchAsync(async (req, res) => {
-    const propertiesCount = await Property.countDocuments({ company_id: req.companyUser.company_id || req.params.company_id })
-    const clientCount = await Client.countDocuments({ company_id: req.companyUser.company_id || req.params.company_id })
-    const unitsSoldCount = await Unit.countDocuments({ company_id: req.companyUser.company_id || req.params.company_id, unit_status: "مباع" })
-    const projectsInProgress = await Project.countDocuments({ company_id: req.companyUser.company_id || req.params.company_id, project_status: "قيد التنفيذ" })
+    const propertiesCount = await Property.countDocuments({ company_id: req?.companyUser?.company_id || req?.params?.company_id })
+    const clientCount = await Client.countDocuments({ company_id: req?.companyUser?.company_id || req?.params?.company_id })
+    const unitsSoldCount = await Unit.countDocuments({ company_id: req?.companyUser?.company_id || req?.params?.company_id, unit_status: "مباع" })
+    const projectsInProgress = await Project.countDocuments({ company_id: req?.companyUser?.company_id || req?.params?.company_id, project_status: "قيد التنفيذ" })
 
 
     const CARD_STATISTICS = [{
