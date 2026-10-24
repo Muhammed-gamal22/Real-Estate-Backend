@@ -57,7 +57,7 @@ exports.getPropertyStatus = catchAsync(async (req, res) => {
 
 exports.getAllProperties = catchAsync(async (req, res) => {
     const queryObj = { ...req.query, company_id: req.params.id || req.companyUser?.company_id };
-    const excludFields = ["page", "limit", "search"]
+    const excludFields = ["sortBy", "page", "limit", "search"]
     excludFields.forEach(field => delete queryObj[field])
     const page = Number(req.query.page) * 1 || 1;
     const limit = Number(req.query.limit) * 1 || 6;
@@ -78,6 +78,7 @@ exports.getAllProperties = catchAsync(async (req, res) => {
         space_desc: { property_space: -1 },
         newest: { createdAt: -1 },
     };
+
 
     const sortBy = req.query.sortBy || "newest";
     const sort = sortOptions[sortBy] || sortOptions.newest;
