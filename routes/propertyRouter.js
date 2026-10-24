@@ -5,7 +5,7 @@ const { createProperty, resizeAllImages, getAllProperties, getPropertyTypes,
     updateProperty, createPropertyType, getPropertiesCount } = require("../controller/propertyController.js")
 const { uploadMulter } = require("../utils/multer.js")
 const router = express.Router()
-router.route("/property_status").get(protectCompanyUserLogin, getPropertyStatus)
+router.route("/property_status").get(getPropertyStatus)
 router.route("/property_types").get(getPropertyTypes).post(protectCompanyUserLogin, createPropertyType)
 router.route("/images").patch(protectCompanyUserLogin, deletePropertyImage)
 router.route("/company/:id").get(getAllProperties)
