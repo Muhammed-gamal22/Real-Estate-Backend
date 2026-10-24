@@ -70,7 +70,18 @@ exports.getAllProperties = catchAsync(async (req, res) => {
             $options: "i",
         };
     }
-    const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).
+
+    const sortOptions = {
+        price_asc: { property_price: 1 },
+        price_desc: { property_price: -1 },
+        space_asc: { property_space: 1 },
+        space_desc: { property_space: -1 },
+        newest: { createdAt: -1 },
+    };
+
+    const sortBy = req.query.sortBy || "newest";
+    const sort = sortOptions[sortBy] || sortOptions.newest;
+    const properties = await Property.find(queryObj).sort(sort).skip(skip).
         limit(limit)
     const allProperties = await Property.countDocuments(queryObj)
     const allCompanyProperties = await Property.countDocuments({
