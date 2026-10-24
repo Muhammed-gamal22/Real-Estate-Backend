@@ -47,6 +47,12 @@ exports.getAllUnits = catchAsync(async (req, res, next) => {
   const queryObj = { ...req.query, company_id: req?.companyUser?.company_id || req?.params?.companyId };
   const excludeFields = ["page", "limit", "search"];
   excludeFields.forEach((el) => delete queryObj[el]);
+
+
+  if (req.query.unit_status) {
+    queryObj.unit_status = req.query.unit_status;
+  }
+
   if (req.query.search) {
     const searchRegex = new RegExp(req.query.search, "i");
     queryObj.$or = [
