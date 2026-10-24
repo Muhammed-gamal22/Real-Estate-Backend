@@ -57,7 +57,7 @@ exports.getPropertyStatus = catchAsync(async (req, res) => {
 
 exports.getAllProperties = catchAsync(async (req, res) => {
     const queryObj = { ...req.query, company_id: req.params.id || req.companyUser?.company_id };
-    const excludFields = ["sortBy", "page", "limit", "search", "property_type"]
+    const excludFields = ["sortBy", "page", "limit", "search", "property_type", "property_status"]
     excludFields.forEach(field => delete queryObj[field])
     const page = Number(req.query.page) * 1 || 1;
     const limit = Number(req.query.limit) * 1 || 6;
@@ -75,7 +75,7 @@ exports.getAllProperties = catchAsync(async (req, res) => {
     if (property_type !== "all") {
         queryObj.property_type = property_type;
     }
-    if (property_status !== "all") {
+    if (property_status !== "الكل") {
         queryObj.property_status = property_status;
     }
 
