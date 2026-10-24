@@ -62,13 +62,16 @@ exports.getAllProperties = catchAsync(async (req, res) => {
     const page = Number(req.query.page) * 1 || 1;
     const limit = Number(req.query.limit) * 1 || 6;
     const skip = (page - 1) * limit;
-    if (queryObj.property_name) {
+    const search = req.query.search?.trim();
+
+    if (search) {
         queryObj.property_name = {
-            $regex: queryObj.property_name,
+            $regex: search,
             $options: "i",
         };
     }
-    const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).limit(limit)
+    const properties = await Property.find(queryObj).sort({ createdAt: -1 }).skip(skip).
+        limit(limit)
     const allProperties = await Property.countDocuments(queryObj)
     const allCompanyProperties = await Property.countDocuments({
         company_id: req.params.id || req.companyUser?.company_id,
