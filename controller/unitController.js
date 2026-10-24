@@ -197,7 +197,6 @@ exports.getUnitStatics = catchAsync(async (req, res, next) => {
   });
 });
 exports.getUnitTypes = catchAsync(async (req, res, next) => {
-
   const project = await Project.findOne({
     project_name: req.query.project_name,
     company_id: req.companyUser.company_id,

@@ -4,7 +4,7 @@ const { protectCompanyUserLogin } = require("../controller/authController");
 const { addUnit, getAllUnits, deleteUnit, getProjectNames, getUnitStatus, getSingleUnit, updateUnit, getUnitStatics, getUnitTypes } = require("../controller/unitController");
 router.route("/").post(protectCompanyUserLogin, addUnit).get(protectCompanyUserLogin, getAllUnits);
 router.route("/get-project-names").get(protectCompanyUserLogin, getProjectNames);
-router.route("/get-unit-status").get(protectCompanyUserLogin, getUnitStatus);
+router.route("/get-unit-status").get(getUnitStatus);
 router.route("/get-unit-statics").get(protectCompanyUserLogin, getUnitStatics);
 router.route("/get-unit-types").get(protectCompanyUserLogin, getUnitTypes);
 router.route("/:id").delete(protectCompanyUserLogin, deleteUnit).get(protectCompanyUserLogin, getSingleUnit).patch(protectCompanyUserLogin, updateUnit);
