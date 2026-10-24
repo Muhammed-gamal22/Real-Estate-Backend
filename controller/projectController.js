@@ -23,7 +23,7 @@ exports.getAllProjects = catchAsync(async (req, res, next) => {
     ? new mongoose.Types.ObjectId(rawCompanyId)
     : rawCompanyId;
   const queryObj = { ...req.query, company_id: companyObjectId };
-  const excludFields = ["page", "limit"]
+  const excludFields = ["page", "limit", "project_status"]
   excludFields.forEach(field => delete queryObj[field])
   const page = Number(req.query.page) * 1 || 1;
   const limit = Number(req.query.limit) * 1 || 6;
