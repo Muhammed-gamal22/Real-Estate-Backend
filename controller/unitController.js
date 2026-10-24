@@ -44,10 +44,9 @@ exports.getProjectNames = catchAsync(async (req, res, next) => {
 });
 
 exports.getAllUnits = catchAsync(async (req, res, next) => {
-  const queryObj = { ...req.query, company_id: req.companyUser.company_id };
+  const queryObj = { ...req.query, company_id: req?.companyUser?.company_id || req?.params?.companyId };
   const excludeFields = ["page", "limit", "search"];
   excludeFields.forEach((el) => delete queryObj[el]);
-
   if (req.query.search) {
     const searchRegex = new RegExp(req.query.search, "i");
     queryObj.$or = [
@@ -57,11 +56,9 @@ exports.getAllUnits = catchAsync(async (req, res, next) => {
       { unit_type: searchRegex },
     ];
   }
-
   const page = Number(req.query.page) || 1;
   const limit = Number(req.query.limit) || 10;
   const skip = (page - 1) * limit;
-
   const units = await Unit.find(queryObj)
     .sort({ createdAt: -1, _id: -1 })
     .skip(skip)
