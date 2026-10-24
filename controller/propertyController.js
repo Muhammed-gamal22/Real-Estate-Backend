@@ -65,10 +65,11 @@ exports.getAllProperties = catchAsync(async (req, res) => {
     const search = req.query.search?.trim();
 
     if (search) {
-        queryObj.property_name = {
-            $regex: search,
-            $options: "i",
-        };
+        queryObj.$or = [
+            { property_name: { $regex: search, $options: "i" } },
+            { property_type: { $regex: search, $options: "i" } },
+            { property_location: { $regex: search, $options: "i" } }
+        ];
     }
 
     const sortOptions = {
