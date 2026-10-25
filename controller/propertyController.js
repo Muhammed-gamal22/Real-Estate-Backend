@@ -72,10 +72,10 @@ exports.getAllProperties = catchAsync(async (req, res) => {
             { property_location: { $regex: search, $options: "i" } }
         ];
     }
-    if (property_type !== "all") {
+    if (property_type !== "all" && property_type) {
         queryObj.property_type = property_type;
     }
-    if (property_status !== "الكل") {
+    if (property_status !== "الكل" && property_status) {
         queryObj.property_status = property_status;
     }
 
@@ -87,11 +87,15 @@ exports.getAllProperties = catchAsync(async (req, res) => {
         newest: { createdAt: -1 },
     };
 
+    let sort;
+    if (req.query.sortBy) {
+        const sortBy = req.query.sortBy || "newest";
+        sort = sortOptions[sortBy] || sortOptions.newest;
+    } else {
+        sort = { createdAt: -1 }
+    }
+    const properties = await Property.find(queryObj).sort(sort).skip(skip).limit(limit)
 
-    const sortBy = req.query.sortBy || "newest";
-    const sort = sortOptions[sortBy] || sortOptions.newest;
-    const properties = await Property.find(queryObj).sort(sort).skip(skip).
-        limit(limit)
     const allProperties = await Property.countDocuments(queryObj)
     const allCompanyProperties = await Property.countDocuments({
         company_id: req.params.id || req.companyUser?.company_id,
